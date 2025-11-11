@@ -76,65 +76,32 @@
 
 // Practics
 
-import {
-  Alert,
-  Button,
-  StatusBar,
-  StyleSheet,
-  Text,
-  TextInput,
-} from 'react-native';
-import React, { useEffect, useState } from 'react';
+import { Button, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import React, { useRef, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const App = () => {
-  const [name, setname] = useState('');
-  const [age, setage] = useState('');
-  const [email, setemail] = useState('');
+  const [user, setuser] = useState('');
 
-  const savaData = async () => {
-    if (!name.trim() || !age.trim() || !email.trim()) {
-      Alert.alert('Error', 'Please fill all fields before saving ');
-      return;
-    }
+  const setdata = async () => {
+    await AsyncStorage.setItem('name', 'Waqas ');
+  };
 
-    const url = 'http://10.0.2.2:3000/users';
-    let result = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ name, age, email }),
-    });
-    result = await result.json();
-    setname('');
-    setage('');
-    setemail('');
+  const getData = async () => {
+    const name = await AsyncStorage.getItem('name');
+    setuser(name);
+  };
+
+  const removeData = async () => {
+    await AsyncStorage.removeItem('name');
+    setuser('');
   };
 
   return (
     <SafeAreaView style={styles.main}>
       <StatusBar barStyle={'dark-content'} />
-      <Text style={{ fontSize: 22 }}>API</Text>
-      <TextInput
-        value={name}
-        onChangeText={text => setname(text)}
-        placeholder="Enter Your Name"
-        style={styles.inPut}
-      />
-      <TextInput
-        value={age}
-        onChangeText={text => setage(text)}
-        placeholder="Enter Your Aga"
-        style={styles.inPut}
-      />
-      <TextInput
-        value={email}
-        onChangeText={text => setemail(text)}
-        placeholder="Enter Your Email"
-        style={styles.inPut}
-      />
-      <Button title="Sava" onPress={savaData} />
+      <Text>Hello Sir</Text>
     </SafeAreaView>
   );
 };
@@ -143,15 +110,7 @@ export default App;
 
 const styles = StyleSheet.create({
   main: {
-    paddingHorizontal: 20,
-    gap: 10,
-  },
-
-  inPut: {
-    borderColor: '#555',
-    borderWidth: 1,
-    paddingHorizontal: 12,
-    borderRadius: 20,
-    fontSize: 16,
+    gap: 15,
+    marginHorizontal: 20,
   },
 });
